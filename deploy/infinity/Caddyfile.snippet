@@ -1,0 +1,35 @@
+# PartyStarsMP behind Caddy. Only the sign-in and the status page are public; the server's listener is on
+# 127.0.0.1:7320 and takes the caller's address from CF-Connecting-IP, which Caddy sets to the peer it took the request
+# from (the server trusts it only from loopback). The UDP lobby (8945) does not go through Caddy.
+partystarsmp.infinitymp.dev {
+	handle /signin/* {
+		reverse_proxy 127.0.0.1:7320 {
+			header_up CF-Connecting-IP {remote_host}
+		}
+	}
+	handle /status.json {
+		reverse_proxy 127.0.0.1:7320 {
+			header_up CF-Connecting-IP {remote_host}
+		}
+	}
+	handle {
+		respond 404
+	}
+}
+
+# The Infinity portal's pages (/seat/v1/*), from the infra VM only, WITHOUT CF-Connecting-IP: the server answers them
+# only with the portal's token and no CF-Connecting-IP. To use it, put this block in the site above, before its
+# catch-all `handle {` (a `handle` with no matcher is tried last), and replace INFRA_VM_IP. Any other caller still gets
+# 404, and the server itself answers 404 to a request without the token or with CF-Connecting-IP.
+#
+#	@portal {
+#		path /seat/v1/*
+#		remote_ip INFRA_VM_IP
+#	}
+#	handle @portal {
+#		reverse_proxy 127.0.0.1:7320 {
+#			header_up -CF-Connecting-IP
+#		}
+#	}
+#
+# (If the portal runs on this same VM, it can call http://127.0.0.1:7320/seat/v1/... directly instead.)

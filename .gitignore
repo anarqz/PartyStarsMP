@@ -1,0 +1,7 @@
+/rust/target/
+*.db
+*.db-*
+*.secret
+*.key
+settings.ini
+/rust/.cargo/

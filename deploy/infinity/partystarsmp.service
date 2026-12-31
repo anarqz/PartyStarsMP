@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The PartyStarsMP server, as a systemd service. Install: /etc/systemd/system/partystarsmp.service, then
+#   useradd --system --no-create-home --shell /usr/sbin/nologin partystarsmp
+#   systemctl daemon-reload && systemctl enable --now partystarsmp
+# The portal's token is made by the operator (see README.md): /etc/partystarsmp/portal.token, readable by partystarsmp.
+[Unit]
+Description=PartyStarsMP (Infinity's online server for SuperstarsRecomp)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=partystarsmp
+Group=partystarsmp
+StateDirectory=partystarsmp
+StateDirectoryMode=0700
+ExecStart=/usr/local/bin/partystarsmp \
+    --db /var/lib/partystarsmp/partystarsmp.db \
+    --ticket-secret-file /var/lib/partystarsmp/lobby.secret \
+    --beholder-key /var/lib/partystarsmp/beholder.key \
+    --beholder https://beholder.infinitymp.dev \
+    --endpoint https://partystarsmp.infinitymp.dev \
+    --audience https://partystarsmp.infinitymp.dev \
+    --portal-token-file /etc/partystarsmp/portal.token \
+    --udp-bind 0.0.0.0:8945 \
+    --signin-bind 127.0.0.1:7320
+Restart=always
+RestartSec=2
+# (SIGTERM: open rooms and matches are closed in the records before it exits)
+KillSignal=SIGTERM
+TimeoutStopSec=20
+Environment=NO_COLOR=1
+# A shared box (1 vCPU, 1 GB): keep it in bounds
+MemoryMax=256M
+TasksMax=64
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+ReadWritePaths=/var/lib/partystarsmp
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+# PartyStarsMP's entry in the Beholder's games.toml (InfinityMP/beholder, crates/server/games.toml).
+# The server announces itself as game "partystarsmp" every 30 seconds, signed with its own key (--beholder-key); its
+# listing id is logged at start, for official_keys.
+
+[[game]]
+id = "partystarsmp"
+title = "PartyStarsMP"
+kind = "server"
+max_capacity = 100000      # players connected to the server ("players"); every match is relayed through it
+[game.meta]
+rooms = "int"              # rooms open in the lobby now
+playing = "int"            # players in a confirmed match now (two signed-in players relaying both ways)
+lobbyPort = "int"          # the UDP port of the lobby (8945), at the endpoint's host

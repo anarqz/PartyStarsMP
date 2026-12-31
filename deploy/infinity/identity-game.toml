@@ -1,0 +1,3 @@
+# The Identity Provider's line for this game, in its [games] table: the name friends and the portal show for the id.
+[games]
+partystarsmp = "PartyStarsMP"

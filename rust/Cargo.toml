@@ -1,0 +1,9 @@
+# PartyStarsMP: Infinity's online server for SuperstarsRecomp's rooms, and the starter that signs a player in.
+[workspace]
+resolver = "2"
+members = ["nex", "server", "starter"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"

@@ -1,0 +1,27 @@
+# The game server of PartyStarsMP: NobodyPlaysLonelyNow's server for games that speak NEX, with what is this game's own.
+# AGPL-3.0-only, unlike the rest: it is partly a port of OpenPak's server (../../NOTICE.md).
+[package]
+name = "partystarsmp-nex"
+version.workspace = true
+edition.workspace = true
+license = "AGPL-3.0-only"
+
+[lib]
+name = "partystarsmp_nex"
+
+[[bin]]
+# `server` (Linux), `server.exe` (Windows)
+name = "server"
+path = "src/main.rs"
+
+[dependencies]
+npln-server = { git = "https://github.com/InfinityMP/NobodyPlaysLonelyNow", rev = "181b8b9ec16351b852de072c5e8b95cb8c2af454" }
+# The same commits as in NobodyPlaysLonelyNow's rust/Cargo.toml, all 40 characters, or there are two of each.
+nex = { git = "https://github.com/anarqz/nex-protocol", rev = "7e207a0844f84e1764db5b32651257f8b10ddfcc" }
+product = { git = "https://github.com/anarqz/npln-protocol", rev = "6a7b0948b82195077e0d5eaca018f10bed2da68a" }
+rusqlite = { version = "0.32", features = ["bundled"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "env-filter"] }

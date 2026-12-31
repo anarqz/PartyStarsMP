@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The PartyStarsMP server: SuperstarsRecomp's lobby and relay (protocol MPLB v1), with Infinity sign-in, records,
+# a Beholder listing and the Infinity portal's pages. Its approach and much of its code come from OpenSmashMP's server.
+[package]
+name = "partystarsmp-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "partystarsmp_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "partystarsmp"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "signal", "sync", "io-util"] }
+axum = { version = "0.7", default-features = false }
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["tokio", "service"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
+# NobodyPlaysLonelyNow's identity tokens (AGPL-3.0-or-later with additional terms): signing in with an Infinity account
+identity-token = { git = "https://github.com/InfinityMP/NobodyPlaysLonelyNow", rev = "1e9cb33a29a8f2a52c23806bb1731ca8cfb8ba3c" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+ed25519-dalek = "2"
+base64 = "0.22"
+hmac = "0.12"
+sha2 = "0.10"
+rand = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

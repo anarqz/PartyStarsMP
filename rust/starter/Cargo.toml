@@ -1,0 +1,16 @@
+# The starter the Infinity Launcher runs: signs the player in with their Infinity account, then starts the recomp
+# with a lobby ticket for the PartyStarsMP server, and keeps that ticket fresh while the game runs.
+[package]
+name = "partystarsmp-starter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "partystarsmp-play"
+path = "src/main.rs"
+
+[dependencies]
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+serde_json = "1"
+getrandom = "0.2"
